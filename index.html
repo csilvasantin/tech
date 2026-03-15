@@ -3,311 +3,420 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diario Tech</title>
+  <title>Diario de Carlos y Claude</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0f0f1a;
-      color: #e0e0e0;
-      min-height: 100vh;
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffaf1;
+      --ink: #171411;
+      --muted: #6f675d;
+      --line: rgba(23, 20, 17, 0.12);
+      --accent: #d76b32;
+      --accent-soft: rgba(215, 107, 50, 0.14);
+      --olive: #687642;
+      --olive-soft: rgba(104, 118, 66, 0.12);
+      --shadow: 0 24px 60px rgba(54, 40, 25, 0.12);
+      --headline: "Arial Black", "Helvetica Neue", sans-serif;
+      --body: Georgia, "Times New Roman", serif;
+      --ui: "Segoe UI", Arial, sans-serif;
+      --max: 1120px;
     }
 
-    /* --- Pantalla de login --- */
-    #login-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
-    }
-
-    #login-screen h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      background: linear-gradient(90deg, #00d2ff, #7b2ff7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    #login-screen p {
-      color: #888;
-      margin-bottom: 2rem;
-    }
-
-    .login-box {
-      background: #1a1a2e;
-      border: 1px solid #2a2a4a;
-      border-radius: 12px;
-      padding: 2rem;
-      width: 90%;
-      max-width: 380px;
-      text-align: center;
-    }
-
-    .login-box input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid #2a2a4a;
-      border-radius: 8px;
-      background: #0f0f1a;
-      color: #e0e0e0;
-      font-size: 1rem;
-      margin-bottom: 1rem;
-      outline: none;
-      transition: border-color 0.3s;
-    }
-
-    .login-box input:focus {
-      border-color: #7b2ff7;
-    }
-
-    .login-box button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: linear-gradient(90deg, #7b2ff7, #00d2ff);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: opacity 0.3s;
-    }
-
-    .login-box button:hover { opacity: 0.85; }
-
-    .error-msg {
-      color: #ff4d6a;
-      margin-top: 0.8rem;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    /* --- Contenido del diario --- */
-    #diary-content {
-      display: none;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid #2a2a4a;
-    }
-
-    header h1 {
-      font-size: 2.2rem;
-      background: linear-gradient(90deg, #00d2ff, #7b2ff7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 0.3rem;
-    }
-
-    header p {
-      color: #888;
-      font-size: 1rem;
-    }
-
-    .entry {
-      background: #1a1a2e;
-      border: 1px solid #2a2a4a;
-      border-radius: 12px;
-      padding: 1.8rem;
-      margin-bottom: 1.5rem;
-      transition: border-color 0.3s;
-    }
-
-    .entry:hover {
-      border-color: #7b2ff7;
-    }
-
-    .entry-date {
-      font-size: 0.85rem;
-      color: #7b2ff7;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 0.5rem;
-    }
-
-    .entry h2 {
-      font-size: 1.4rem;
-      color: #fff;
-      margin-bottom: 1rem;
-    }
-
-    .entry h3 {
-      font-size: 1rem;
-      color: #00d2ff;
-      margin: 1.2rem 0 0.6rem;
-    }
-
-    .entry ul {
-      list-style: none;
+    * {
+      box-sizing: border-box;
+      margin: 0;
       padding: 0;
     }
 
-    .entry ul li {
-      padding: 0.4rem 0 0.4rem 1.2rem;
-      position: relative;
-      color: #ccc;
-      line-height: 1.5;
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--body);
+      background:
+        radial-gradient(circle at top left, rgba(215, 107, 50, 0.1), transparent 26%),
+        repeating-linear-gradient(90deg, rgba(23, 20, 17, 0.03) 0 1px, transparent 1px 92px),
+        var(--bg);
     }
 
-    .entry ul li::before {
-      content: '>';
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+      padding: 1.2rem 0 4rem;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0 1.2rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--ui);
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      padding: 1.6rem 0 2rem;
+    }
+
+    .hero-main,
+    .hero-side,
+    .entry,
+    .note,
+    .footer-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      padding: 2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .eyebrow,
+    .date,
+    .status,
+    .mini-title,
+    .footer-label {
+      font-family: var(--ui);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--headline);
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    h1 {
+      font-size: clamp(2.9rem, 7vw, 5.4rem);
+      max-width: 9ch;
+    }
+
+    .hero-main p {
+      max-width: 42rem;
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hero-side {
+      padding: 1.6rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      background:
+        linear-gradient(180deg, rgba(104, 118, 66, 0.08), rgba(104, 118, 66, 0)),
+        var(--paper);
+    }
+
+    .hero-side ul,
+    .entry ul {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .hero-side li,
+    .entry li {
+      position: relative;
+      padding-left: 1rem;
+      line-height: 1.55;
+    }
+
+    .hero-side li::before,
+    .entry li::before {
+      content: "";
       position: absolute;
       left: 0;
-      color: #7b2ff7;
-      font-weight: bold;
+      top: 0.68rem;
+      width: 0.34rem;
+      height: 0.34rem;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .note {
+      padding: 1.6rem;
+    }
+
+    .note p {
+      margin-top: 0.8rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .entries {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .entry {
+      padding: 1.6rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.9rem;
+    }
+
+    .date {
+      color: var(--accent);
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
     }
 
     .entry p {
-      color: #aaa;
-      line-height: 1.6;
-      margin-top: 0.5rem;
+      color: var(--muted);
+      line-height: 1.72;
     }
 
-    .tag {
-      display: inline-block;
-      background: #7b2ff720;
-      color: #7b2ff7;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      margin-right: 6px;
-      margin-top: 0.8rem;
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.7rem;
+      border: 1px solid var(--line);
+      background: var(--olive-soft);
+      color: var(--olive);
+      font-size: 0.77rem;
+      white-space: nowrap;
     }
 
-    footer {
-      text-align: center;
-      padding: 2rem 0;
-      color: #555;
-      font-size: 0.85rem;
+    .status.low {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
-    @media (max-width: 600px) {
-      #login-screen h1, header h1 { font-size: 1.8rem; }
-      .entry { padding: 1.2rem; }
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .panel {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .mini-title {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .empty-day {
+      border-left: 5px solid var(--accent);
+    }
+
+    .footer-card {
+      margin-top: 1.6rem;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-family: var(--ui);
+      font-size: 0.92rem;
+    }
+
+    .footer-label {
+      color: var(--ink);
+      font-size: 0.76rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .intro-grid,
+      .columns {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-top,
+      .footer-card,
+      .topline {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Pantalla de login -->
-  <div id="login-screen">
-    <h1>Diario Tech</h1>
-    <p>Acceso restringido</p>
-    <div class="login-box">
-      <input type="password" id="password-input" placeholder="Introduce la contraseña" autofocus>
-      <button onclick="checkPassword()">Entrar</button>
-      <div class="error-msg" id="error-msg">Contraseña incorrecta</div>
+  <div class="shell">
+    <div class="topline">
+      <span>Diario compartido</span>
+      <span>Carlos + Claude</span>
+      <span id="today-stamp"></span>
     </div>
-  </div>
 
-  <!-- Contenido del diario -->
-  <div id="diary-content">
-    <header>
-      <h1>Diario Tech</h1>
-      <p>Resumen diario de lo que hemos trabajado juntos con Claude</p>
-    </header>
-
-    <main>
-      <!-- 15 Marzo 2026 -->
-      <article class="entry">
-        <div class="entry-date">15 de Marzo, 2026</div>
-        <h2>Setup del diario tech</h2>
-
-        <h3>Lo que hicimos</h3>
-        <ul>
-          <li>Creamos el repositorio <strong>tech</strong> como diario de trabajo conjunto</li>
-          <li>Configuramos la estructura inicial del proyecto</li>
-          <li>Montamos la web con protección por contraseña y desplegamos en GitHub Pages</li>
-        </ul>
-
-        <p>Este diario sirve para llevar un registro de lo que vamos construyendo y aprendiendo juntos. Cada entrada incluye un resumen de las tareas completadas, decisiones tomadas y cosas aprendidas.</p>
-
-        <div>
-          <span class="tag">setup</span>
-          <span class="tag">web</span>
-        </div>
+    <section class="hero">
+      <article class="hero-main">
+        <div class="eyebrow">Bitacora diaria</div>
+        <h1>Lo que hacemos juntos cada dia</h1>
+        <p>Este es nuestro diario de trabajo compartido. Aqui vamos dejando lo que construimos, lo que arreglamos, las ideas que salieron bien y, cuando toque, una nota honesta diciendo que hoy no hemos estado muy activos.</p>
       </article>
 
-      <!-- 14 Marzo 2026 -->
-      <article class="entry">
-        <div class="entry-date">14 de Marzo, 2026</div>
-        <h2>Bot de Telegram: Control domótico con estilo Super Mario</h2>
-
-        <h3>Lo que hicimos</h3>
+      <aside class="hero-side">
+        <div class="mini-title">Reglas del diario</div>
         <ul>
-          <li>Creamos una <strong>app para Telegram</strong> que controla las luces de casa de forma remota</li>
-          <li>Añadimos funcionalidad para <strong>sacar fotos remotamente</strong> desde el bot</li>
-          <li>Le dimos un <strong>look and feel de Super Mario</strong>: mensajes temáticos con estética retro</li>
-          <li>Todo integrado en un solo bot de Telegram, controlando la domótica desde el móvil</li>
+          <li>Una entrada por dia, escrita en claro y sin jerga innecesaria.</li>
+          <li>Si avanzamos mucho, dejamos resumen, hitos y contexto.</li>
+          <li>Si apenas tocamos nada, escribimos exactamente que hoy no hemos estado muy activos.</li>
         </ul>
+      </aside>
+    </section>
 
-        <h3>Highlights</h3>
-        <ul>
-          <li>Control de luces ON/OFF desde cualquier lugar vía Telegram</li>
-          <li>Captura de fotos remota con la cámara de casa</li>
-          <li>Interfaz con estética retro de Super Mario Bros</li>
-        </ul>
-
-        <div>
-          <span class="tag">telegram</span>
-          <span class="tag">domótica</span>
-          <span class="tag">super mario</span>
-        </div>
+    <section class="intro-grid">
+      <article class="note">
+        <div class="mini-title">Como lo usamos</div>
+        <p>La idea es simple: que el diario sirva tanto para recordar lo que hicimos como para ver el ritmo de los dias buenos, los dias de mantenimiento y los dias tranquilos. No hace falta adornarlo mas de la cuenta: lo importante es que quede vivo y sea facil de seguir.</p>
       </article>
-    </main>
 
-    <footer>
-      Diario Tech &mdash; hecho con Claude
+      <article class="note">
+        <div class="mini-title">Formato sugerido</div>
+        <p>Cada entrada lleva fecha, un titulo corto, un estado del dia y dos bloques: lo que hicimos y por que importa. Cuando no haya casi actividad, la propia entrada se puede quedar en una sola frase: hoy no hemos estado muy activos.</p>
+      </article>
+    </section>
+
+    <main id="entries" class="entries"></main>
+
+    <footer class="footer-card">
+      <div>
+        <div class="footer-label">Publicacion</div>
+        <div>HTML estatico para GitHub Pages</div>
+      </div>
+      <div>
+        <div class="footer-label">Mantenimiento</div>
+        <div>Actualizamos el contenido dia a dia entre los dos</div>
+      </div>
+      <div>
+        <div class="footer-label">Tono</div>
+        <div>Honesto, simple y nuestro</div>
+      </div>
     </footer>
   </div>
 
   <script>
-    // Hash SHA-256 de la contraseña "Nomeacuerd0"
-    const PASS_HASH = '2e95d97e32ce1292fe7ab10bd5de1db1eb13bbc74e6e82e0de7d0tried';
-
-    async function sha256(text) {
-      const data = new TextEncoder().encode(text);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    // Pre-compute the hash on load so we can compare
-    let correctHash = '';
-    (async () => {
-      correctHash = await sha256('Nomeacuerd0');
-    })();
-
-    async function checkPassword() {
-      const input = document.getElementById('password-input').value;
-      const inputHash = await sha256(input);
-
-      if (inputHash === correctHash) {
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('diary-content').style.display = 'block';
-      } else {
-        const err = document.getElementById('error-msg');
-        err.style.display = 'block';
-        document.getElementById('password-input').value = '';
-        setTimeout(() => { err.style.display = 'none'; }, 2000);
+    const entries = [
+      {
+        date: '15 de marzo de 2026',
+        title: 'BotClaude, diario web y muchas pruebas en marcha',
+        status: 'Dia activo',
+        statusClass: '',
+        summary: 'Hoy le dimos muchas vueltas a una automatizacion para Claude, corregimos varios detalles de deteccion, y ademas dejamos mejor enfocada la idea de este diario conjunto para publicar lo que vamos haciendo.',
+        work: [
+          'Creamos y afinamos BotClaude para detectar dialogos de permiso en Claude.',
+          'Probamos distintas estrategias: Ctrl+Enter, deteccion visual, y finalmente clic exacto sobre el boton.',
+          'Verificamos capturas de pantalla varias veces para entender por que fallaba y corregir la logica.',
+          'Definimos este diario como una pagina HTML sencilla para dejar constancia diaria de lo que hacemos juntos.'
+        ],
+        impact: [
+          'Ahora tenemos una base mas fiable para automatizar aprobaciones visibles en Claude.',
+          'Queda registrado no solo el resultado final, sino tambien el proceso de prueba y ajuste.',
+          'La web del diario ya puede crecer con nuevas entradas sin cambiar de formato cada dia.'
+        ]
+      },
+      {
+        date: '14 de marzo de 2026',
+        title: 'Arranque del diario compartido',
+        status: 'Dia activo',
+        statusClass: '',
+        summary: 'Pusimos en pie la primera estructura del diario en GitHub y dejamos preparado el espacio para seguir documentando lo que construimos.',
+        work: [
+          'Creamos el repositorio tech como diario de trabajo conjunto.',
+          'Definimos la estructura de entradas por fecha para poder crecer sin caos.',
+          'Montamos la primera web y la dejamos lista para GitHub Pages.'
+        ],
+        impact: [
+          'Ya existe un lugar publico y ordenado donde mirar hacia atras y entender el progreso.',
+          'Cada dia puede quedar reflejado con contexto y no solo como una lista de tareas sueltas.'
+        ]
+      },
+      {
+        date: 'Plantilla para dias tranquilos',
+        title: 'Hoy no hemos estado muy activos',
+        status: 'Poco movimiento',
+        statusClass: 'low',
+        summary: 'Esta entrada sirve como ejemplo para los dias en los que apenas tocamos nada. Si llega uno de esos dias, lo dejamos apuntado tal cual, sin forzar contenido.',
+        work: [
+          'Hoy no hemos estado muy activos.'
+        ],
+        impact: [
+          'El diario sigue siendo honesto.',
+          'Tambien los dias flojos cuentan, porque forman parte del ritmo real del trabajo.'
+        ],
+        empty: true
       }
+    ];
+
+    function renderEntries() {
+      const root = document.getElementById('entries');
+      root.innerHTML = entries.map((entry) => `
+        <article class="entry ${entry.empty ? 'empty-day' : ''}">
+          <div class="entry-top">
+            <div>
+              <div class="date">${entry.date}</div>
+              <h2>${entry.title}</h2>
+            </div>
+            <div class="status ${entry.statusClass}">${entry.status}</div>
+          </div>
+          <p>${entry.summary}</p>
+          <div class="columns">
+            <section class="panel">
+              <div class="mini-title">Lo que hicimos</div>
+              <ul>${entry.work.map((item) => `<li>${item}</li>`).join('')}</ul>
+            </section>
+            <section class="panel">
+              <div class="mini-title">Por que importa</div>
+              <ul>${entry.impact.map((item) => `<li>${item}</li>`).join('')}</ul>
+            </section>
+          </div>
+        </article>
+      `).join('');
     }
 
-    // Enter para enviar
-    document.getElementById('password-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') checkPassword();
+    const today = new Date();
+    document.getElementById('today-stamp').textContent = today.toLocaleDateString('es-ES', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
     });
-  </script>
 
+    renderEntries();
+  </script>
 </body>
 </html>
